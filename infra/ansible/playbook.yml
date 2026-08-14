@@ -43,5 +43,5 @@
         content: |
           #!/usr/bin/env bash
           set -euo pipefail
-          docker ps --format 'table {{ '{{' }}.Names{{ '}}' }}\t{{ '{{' }}.Status{{ '}}' }}\t{{ '{{' }}.Ports{{ '}}' }}'
+          docker ps --format 'table {% raw %}{{.Names}}\t{{.Status}}\t{{.Ports}}{% endraw %}'
           curl --fail --silent http://127.0.0.1:8080/health/live

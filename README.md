@@ -23,7 +23,7 @@ the subject is operating software, not application feature development.
 
 ## Start here
 
-Requirements: Python 3.11+, Git, Make, curl, and Docker with Compose. Terraform,
+Requirements: Python 3.10+, Git, Make, curl, and Docker with Compose. Terraform,
 Ansible, AWS CLI, kubectl, and kind are needed only in their respective modules.
 
 ```bash

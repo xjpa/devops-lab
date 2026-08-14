@@ -9,8 +9,11 @@ OPTIONAL = ("terraform", "ansible-playbook", "aws", "kubectl", "kind")
 
 def version(command: str) -> str:
     try:
+        arguments = [command, "--version"]
+        if command == "kubectl":
+            arguments = [command, "version", "--client"]
         result = subprocess.run(
-            [command, "--version"], capture_output=True, text=True, timeout=5
+            arguments, capture_output=True, text=True, timeout=5
         )
         return (result.stdout or result.stderr).splitlines()[0]
     except (OSError, subprocess.TimeoutExpired, IndexError):
@@ -36,7 +39,12 @@ if shutil.which("docker"):
     )
     if compose.returncode:
         missing.append("docker compose")
+    daemon = subprocess.run(
+        ["docker", "info"], capture_output=True, text=True, timeout=10
+    )
+    if daemon.returncode:
+        missing.append("running Docker daemon")
 
 if missing:
-    raise SystemExit("\nInstall required tools: " + ", ".join(missing))
+    raise SystemExit("\nInstall or start required tools: " + ", ".join(missing))
 print("\nWorkstation is ready for the local core.")

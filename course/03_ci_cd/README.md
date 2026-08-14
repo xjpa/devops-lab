@@ -23,6 +23,8 @@ commit -> unit checks -> static/IaC checks -> image build -> security scan
 4. Explain why the release workflow uses a commit-derived image tag and why the
    deployment workflow accepts an image reference instead of rebuilding.
 5. Practice the rollback procedure in `docs/runbooks/rollback.md` locally.
+6. Build `vulnerable.exercise.Dockerfile` only as a scanner exercise, scan it,
+   record the finding, and remove the image afterward. Never deploy it.
 
 ## Operational artifact
 

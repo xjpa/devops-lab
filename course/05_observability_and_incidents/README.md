@@ -18,7 +18,8 @@ should not claim a root cause before investigation.
    count, dependency readiness, worker completion logs, and scrape health.
 2. Complete `alert.exercise.yml`; run `python3 check.py`.
 3. Without reading `scripts/incident.py`, have someone choose `dependency`,
-   `worker`, or `api`. Record a timeline while diagnosing.
+   `worker`, `api`, `latency`, `errors`, or `configuration`. Record a timeline
+   while diagnosing. Use `cpu` and `disk` for safe evidence-only drills.
 4. Form two hypotheses before changing anything. Test the cheapest, safest one
    first. Recover, run smoke checks, then watch metrics stabilize.
 5. Fill the incident template without blaming a person or listing “be more
